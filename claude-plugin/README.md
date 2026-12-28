@@ -21,6 +21,8 @@ On the sign-in screen you choose what the connection may do, in six permission g
 
 A second skill, `skills/cross-post-video/SKILL.md`, does one job: give Claude one finished video and it schedules it to your connected accounts with a caption written for each platform, after you approve the plan once. It asks you for the YouTube title and visibility and the TikTok audience and never picks them.
 
+A third skill, `skills/weekly-post-review/SKILL.md`, is your weekly review: Claude reads the last week on your connected accounts, ranks the posts with the platforms' own numbers, drafts next week and schedules only the posts you approve.
+
 ## Public data and other people's accounts
 
 Some tools look at accounts other than yours, on the platforms that support them: posts that mention your accounts, public post search and keyword monitors, public profile lookups, and watched profiles, whose public counts (followers, likes, posts) are recorded over time.

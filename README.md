@@ -44,6 +44,8 @@ Each one except Hermes adds the same server, `https://mcp.schedchie.com/mcp`, an
 
 `skills/cross-post-video/SKILL.md` does one job: you give it one finished video, and it schedules it to your connected accounts (YouTube, Instagram, TikTok, Facebook and the rest), with a caption written for each platform, after you approve the plan once. It asks for the YouTube title and visibility and the TikTok audience, never picks them, and posts the video as it is, without editing it. Install it alone with `npx skills add schedchie/plugins --skill cross-post-video`, or on claude.ai as described at https://www.schedchie.com/ai/skills/cross-post-video.
 
+[`skills/weekly-post-review`](skills/weekly-post-review) is your weekly review in one request: Claude reads the last week on every connected account, ranks the posts per platform with the platforms' own numbers, says what the best ones share only where the data shows it, finds best times where an account has enough history, drafts next week's posts and schedules only the ones you approve. Install it alone with `npx skills add schedchie/plugins --skill weekly-post-review`; its README has the claude.ai steps and an example run.
+
 ## Connect any assistant by hand
 
 Every client below needs only the server address. The steps follow the setup pages on schedchie.com, which have more detail per client.

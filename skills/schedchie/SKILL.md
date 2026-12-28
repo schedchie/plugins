@@ -4,7 +4,7 @@ description: "Schedule, post, publish, cross-post and reschedule social media po
 compatibility: "Needs an MCP client with Streamable HTTP and OAuth sign-in, and network access to https://mcp.schedchie.com/mcp."
 metadata:
   author: "Schedchie"
-  version: "1.3.1"
+  version: "1.3.2"
   homepage: "https://www.schedchie.com/ai"
 ---
 
@@ -46,7 +46,7 @@ On the Schedchie sign-in screen the user ticks the permission groups to grant. T
 | Connected accounts and their `accountId`s, and whether each can publish | `list_accounts` |
 | Schedule one post (text, `accountIds`, ISO-8601 UTC `scheduledTime`) | `schedule_post` |
 | Schedule several posts in one call | `schedule_posts` |
-| Media from an https URL (up to 200 MB) or small inline bytes (up to 5 MB) | `upload_media` |
+| Media from an https URL (up to 300 MB on Ultra and Ultra+, 200 MB on Pro and the trial) or small inline bytes (up to 5 MB) | `upload_media` |
 | A video or image that is only on the user's device: an upload link for the user | `request_media_upload`, then `get_media_status` with the slot id |
 | What is scheduled, published or failed | `list_posts`, `get_post` |
 | Move or fix a post | `reschedule_post`, `edit_post`, `retry_post` |

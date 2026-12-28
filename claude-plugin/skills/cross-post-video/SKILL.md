@@ -4,7 +4,7 @@ description: "Post one finished video to YouTube Shorts, Instagram Reels, TikTok
 compatibility: "Needs an MCP client with Streamable HTTP and OAuth sign-in, and network access to https://mcp.schedchie.com/mcp."
 metadata:
   author: "Schedchie"
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: "https://www.schedchie.com/ai/skills/cross-post-video"
 ---
 
@@ -22,7 +22,7 @@ Plain words only. Never show them tool names, field names, ids, "UTC", "MCP", "O
 
 Call `list_accounts`.
 
-- **No Schedchie tools at all:** the user has not connected Schedchie yet. Tell them, in one or two lines for their app, to add `https://mcp.schedchie.com/mcp` as a connector and sign in (on claude.ai: Customize, Connectors, Add custom connector; other apps: https://www.schedchie.com/ai). On the sign-in screen they tick at least the groups for posts and for media. Never ask for their password and never sign in for them.
+- **No Schedchie tools at all:** the user has not connected Schedchie yet. Tell them, in one or two lines for their app, to add `https://mcp.schedchie.com/mcp` as a connector and sign in (on claude.ai: Customize, Connectors, Add custom connector; other apps: https://www.schedchie.com/ai). On the sign-in screen they tick "Schedule and edit posts", "Upload media" and "Notes, presets and groups" (TikTok's audience choices and Pinterest's boards are read through it), and "Read analytics" when an X account is in the plan. Never ask for their password and never sign in for them.
 - **A tool answers that the account has no plan:** pass on the link it gives, and say a new account starts with a 14-day free trial. Stop until they are back.
 - **No social accounts connected:** they connect them in the Schedchie web app (https://www.schedchie.com/dashboard), then come back and say go.
 - If `whoami` lists team workspaces and the user means one of them, pass that `workspace` on every call below.
@@ -31,7 +31,7 @@ From the list, take every account that can take a video (section 4). Leave out a
 
 ## 2. Get the video
 
-- **A link** (https, or a Google Drive file shared as "Anyone with the link"; not a folder): `upload_media` with `url`. Up to 200 MB.
+- **A link** (https, or a Google Drive file shared as "Anyone with the link"; not a folder): `upload_media` with `url`. Up to 300 MB on Ultra and Ultra+, 200 MB on Pro and the trial.
 - **A file on their phone or computer:** `request_media_upload` (give it the file name if you know it). If your app shows a file picker from that call, the user picks the file there. Otherwise give them the link it returns and ask them to say "done" when the upload finishes. Then call `get_media_status` once with the slot id; `ready` carries the media for scheduling. If it still says `awaiting_upload`, ask them to check the upload page, then try once more. Never call it in a loop.
 - A file attached to the chat cannot be passed on. Ask for a link, or use the upload link above.
 
@@ -75,7 +75,7 @@ Write one caption per platform. Counts include hashtags. Stay inside each limit:
 
 **Captions.** Write for each place: a hook in the first line on TikTok, Instagram and Facebook; a few searchable words and fewer hashtags on YouTube; plain and short on Threads, Bluesky and X. Use only facts the user gave you. Never invent numbers, quotes or claims about the video. A link in an Instagram or TikTok caption does not click, so there say "link in bio" only if the user has one.
 
-**AI and kids.** If the video is realistic and made or changed with AI, the user should label it: set `youtube_containsSyntheticMedia`, `instagram_is_ai_generated`, `tiktok_is_aigc` and `x_made_with_ai` to `true` on those accounts. A YouTube video made for children needs `youtube_madeForKids: true`. Both are off unless set. Ask only if it is unclear, and show both in the plan so the user can correct them.
+**AI and kids.** If the video is realistic and made or changed with AI, the user should label it: set `youtube_containsSyntheticMedia`, `facebook_is_ai_generated`, `instagram_is_ai_generated`, `tiktok_is_aigc`, `pinterest_ai_modified` and `x_made_with_ai` to `true` on those accounts. A YouTube video made for children needs `youtube_madeForKids: true`. Both are off unless set. Ask only if it is unclear, and show both in the plan so the user can correct them.
 
 **Brands on TikTok.** If the video promotes the user's own business, set `tiktok_brand_organic_toggle: true`; if it is a paid partnership, `tiktok_brand_content_toggle: true`. Branded content cannot be posted as "only me".
 
